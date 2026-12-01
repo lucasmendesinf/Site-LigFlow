@@ -89,6 +89,43 @@
     if (declineBtn) declineBtn.addEventListener("click", function () { setConsent("declined"); });
   })();
 
+  // Pop-up de teste grátis (aparece ao abrir o site, uma vez por visita)
+  (function () {
+    var modal = document.getElementById("trialModal");
+    if (!modal) return;
+    var KEY = "ligflow_trial_popup_seen";
+    var seen = null;
+    try { seen = sessionStorage.getItem(KEY); } catch (e) {}
+    if (seen && !/[?&]teste=1/.test(location.search)) return;
+
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () { modal.classList.add("show"); });
+      var box = modal.querySelector(".trial-modal-box");
+      if (box) box.focus({ preventScroll: true });
+      try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    function close() {
+      modal.classList.remove("show");
+      document.body.style.overflow = "";
+      setTimeout(function () { modal.hidden = true; }, 250);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    modal.querySelectorAll("[data-trial-close]").forEach(function (el) {
+      el.addEventListener("click", close);
+    });
+    modal.querySelectorAll("[data-wa='teste']").forEach(function (el) {
+      el.addEventListener("click", function () { setTimeout(close, 300); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) close();
+    });
+    setTimeout(open, 1200);
+  })();
+
   // Header shadow on scroll
   var header = document.querySelector(".site-header");
   if (header) {
