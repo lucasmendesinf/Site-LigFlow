@@ -749,7 +749,7 @@ footer.site-footer {
 .trial-modal-box:focus { outline: none; }
 .trial-modal-box {
   position: relative; width: 100%; max-width: 900px; max-height: calc(100vh - 32px); overflow-y: auto;
-  display: grid; grid-template-columns: 1fr 1.1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
   box-shadow: 0 40px 90px rgba(0,0,0,.6);
   opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .25s ease, transform .25s ease;
@@ -833,4 +833,9 @@ footer.site-footer {
 @media (prefers-reduced-motion: reduce) {
   .trial-modal-backdrop, .trial-modal-box { transition: none; }
   .tm-pulse { animation: none; }
+}
+.trial-modal-box .btn-wa { white-space: normal; text-align: center; line-height: 1.25; }
+@media (max-width: 760px) {
+  .trial-modal-box { grid-template-columns: minmax(0, 1fr); }
+  .trial-modal-box .btn-wa { padding: 14px 16px; font-size: 15px; }
 }
